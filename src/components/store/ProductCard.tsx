@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { CheckIcon, HeartIcon, PlusIcon, StarIcon } from "@/components/brand/icons";
+import { RibbonKnot } from "@/components/brand/Ribbon";
 import { Img } from "@/components/Img";
 import type { CardVariant, ProductCard as Card } from "@/lib/catalog";
 import { percentOff } from "@/lib/money";
@@ -75,7 +76,7 @@ export function ProductCard({ p, sizes = "(min-width:1024px) 25vw, 50vw", eager,
       {rail && (
         <>
           <span aria-hidden className="absolute -left-3 right-[-0.75rem] top-0 h-[2px] bg-lac/80 sm:-left-4 sm:right-[-1rem]" />
-          <span aria-hidden className="thread absolute left-1/2 top-0 h-9 -translate-x-1/2" />
+          <span aria-hidden className="ribbon absolute left-1/2 top-0 h-9 w-[7px] -translate-x-1/2" />
         </>
       )}
       <div className={rail ? "hang" : ""}>
@@ -100,6 +101,9 @@ export function ProductCard({ p, sizes = "(min-width:1024px) 25vw, 50vw", eager,
             )}
           </Link>
           {rail && <span aria-hidden className="absolute left-1/2 top-[1.7%] size-[7px] -translate-x-1/2 rounded-full bg-mist ring-[1.5px] ring-sindoor" />}
+          {rail && (
+            <RibbonKnot className="pointer-events-none absolute left-1/2 top-[1.7%] z-10 h-auto w-[52px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_5px_rgba(51,6,15,0.45)] lg:w-[60px]" />
+          )}
 
           {(soldOut || low || p.isNew) && (
             <span className="absolute bottom-3 left-3 rounded-sm bg-khadi px-2 py-1 text-[0.8rem] font-semibold leading-none text-lac-deep">

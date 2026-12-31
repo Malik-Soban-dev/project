@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { CopyLink, OrderPlaced } from "@/components/checkout/OrderBits";
 import { Gable } from "@/components/brand/Gable";
+import { RibbonKnot } from "@/components/brand/Ribbon";
 import { LinkIcon } from "@/components/brand/icons";
 import { Img } from "@/components/Img";
 import { ProductRail } from "@/components/store/Rails";
@@ -84,8 +85,9 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
         </div>
 
         <aside className="relative lg:pt-6" aria-label="Order details">
-          <span aria-hidden className="thread absolute left-1/2 top-[-3.5rem] h-24 -translate-x-1/2" />
+          <span aria-hidden className="ribbon absolute left-1/2 top-[-3.5rem] h-[6.5rem] w-[9px] -translate-x-1/2" />
           <div className={`${fresh ? "drop-in" : ""} relative bg-khadi px-6 pb-7 pt-24 text-kohl sm:px-8 [clip-path:polygon(50%_0,100%_4.8rem,100%_100%,0_100%,0_4.8rem)]`} style={{ mask: "radial-gradient(circle at 50% 2.3rem, transparent 9px, #000 9.6px)" }}>
+            <RibbonKnot className="pointer-events-none absolute left-1/2 top-[2.3rem] z-10 h-auto w-[64px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_5px_rgba(51,6,15,0.4)]" />
             <div className="flex items-start justify-between gap-4">
               <div><p>Order</p><p className="tnum wide text-3xl">{o.number}</p></div>
               <p className={`${fresh ? "stamp-in" : "-rotate-[9deg]"} rounded-md border-[2.5px] border-current px-3 py-1.5 text-center text-[1.02rem] font-bold leading-tight ${cancelled ? "text-kohl" : "text-sindoor-deep"}`}>{cancelled ? "Cancelled" : pay}</p>

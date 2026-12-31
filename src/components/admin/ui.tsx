@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useState, useTransition, type ReactNode } from "react";
 import { LogoTag } from "@/components/brand/Logo";
+import { RibbonKnot } from "@/components/brand/Ribbon";
 import { api, type ApiError } from "@/lib/client";
 
 type Admin = {
@@ -64,8 +65,13 @@ export function AdminShell({ children, currency, badges }: { children: ReactNode
       <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
         <aside className="bg-lac-deep text-dip lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col">
           <div className="hidden px-6 pb-6 pt-0 lg:block">
-            <span aria-hidden className="thread ml-[2.05rem] block h-7" />
-            <Link href="/admin" aria-label="Admin overview"><LogoTag className="-mt-3 w-[4.2rem]" /></Link>
+            <span aria-hidden className="ribbon ml-[2.05rem] block h-7 w-[6px]" />
+            <Link href="/admin" aria-label="Admin overview" className="-mt-3 block w-[4.2rem]">
+              <span className="relative block">
+                <LogoTag className="w-full" />
+                <RibbonKnot className="pointer-events-none absolute left-1/2 top-[10%] z-10 h-auto w-[54%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_5px_rgba(0,0,0,0.5)]" />
+              </span>
+            </Link>
           </div>
           <nav aria-label="Admin" className="rail-scroll gap-1 px-3 py-2 lg:flex-col lg:overflow-visible lg:py-0">
             {NAV.map((n) => {
@@ -99,8 +105,11 @@ export function Gate({ first }: { first: boolean }) {
     <main className="grid min-h-dvh place-items-start justify-center bg-dip px-5 pb-20">
       <div className="w-full max-w-md">
         <div className="drop-in mx-auto w-28 pt-10">
-          <span aria-hidden className="thread mx-auto -mt-10 block h-16" />
-          <LogoTag className="-mt-4 w-full drop-shadow-[0_8px_14px_rgba(51,6,15,0.28)]" />
+          <span aria-hidden className="ribbon mx-auto -mt-10 block h-16 w-[8px]" />
+          <span className="relative -mt-4 block">
+            <LogoTag className="w-full drop-shadow-[0_8px_14px_rgba(51,6,15,0.28)]" />
+            <RibbonKnot className="pointer-events-none absolute left-1/2 top-[10%] z-10 h-auto w-[52%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_4px_6px_rgba(51,6,15,0.45)]" />
+          </span>
         </div>
         <h1 className="wide mt-10 text-center text-3xl">{first ? "This shop is yours. Lock the door." : "Welcome back"}</h1>
         <p className="mx-auto mt-3 max-w-[38ch] text-center text-lg">{first ? "Choose the password you'll use to run the shop. Only the first person here can set it." : "Sign in to run the shop."}</p>

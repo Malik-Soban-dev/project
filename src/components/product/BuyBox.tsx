@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CashIcon, ChatIcon, CheckIcon, ChevronIcon, HeartIcon, LockIcon, PlusIcon, ReturnIcon, RulerIcon, ShareIcon, Stars, TruckIcon } from "@/components/brand/icons";
+import { RibbonKnot } from "@/components/brand/Ribbon";
 import { Img } from "@/components/Img";
 import { Dialog } from "@/components/store/Dialog";
 import { FitFinder } from "@/components/store/FitFinder";
@@ -45,7 +46,7 @@ function DeliveryThread() {
         {w.cutoffInMinutes != null ? <>Order in the next <strong className="tnum">{countdown(w.cutoffInMinutes)}</strong> and it leaves us by {shortDate(w.dispatch, true)}.</> : <>Order now and it leaves us by {shortDate(w.dispatch, true)}.</>}
       </p>
       <ol className="relative grid grid-cols-3">
-        <span aria-hidden className="thread absolute left-1.5 right-[calc(33.33%-0.4rem)] top-[7px] !h-[2px] !w-auto" />
+        <span aria-hidden className="ribbon-x absolute left-1.5 right-[calc(33.33%-0.4rem)] top-[6px] !h-[5px] !w-auto" />
         {knots.map((k, i) => (
           <li key={k.what} className="relative">
             <span aria-hidden className="flex h-4 items-center"><span className={i === 2 ? "gable-mini h-4 w-3.5 bg-sindoor" : "size-3 rounded-full bg-sindoor"} /></span>
@@ -255,8 +256,11 @@ export function BuyBox({ pairings, heading: H = "h1" }: { pairings: ProductCard[
         </div>
         {/* The tag swings each time the price on it changes. */}
         <div key={`${price}-${was}`} className="drop-in relative -mt-6 shrink-0 pt-6 lg:-mt-10 lg:pt-10">
-          <span aria-hidden className="thread absolute left-1/2 top-0 h-[2.4rem] -translate-x-1/2 lg:h-[3.5rem]" />
-          <span className="block drop-shadow-[0_7px_10px_rgba(51,6,15,0.2)]"><PriceTag price={money(price)} was={was ? money(was) : null} note={off ? `Save ${money(was! - price)}` : null} className="relative" /></span>
+          <span aria-hidden className="ribbon absolute left-1/2 top-0 h-[2.4rem] w-[8px] -translate-x-1/2 lg:h-[3.5rem] lg:w-[10px]" />
+          <span className="relative block drop-shadow-[0_7px_10px_rgba(51,6,15,0.2)]">
+            <PriceTag price={money(price)} was={was ? money(was) : null} note={off ? `Save ${money(was! - price)}` : null} className="relative" />
+            <RibbonKnot className="pointer-events-none absolute left-1/2 top-[16%] z-10 h-auto w-[64px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_4px_6px_rgba(51,6,15,0.45)] lg:w-[76px]" />
+          </span>
         </div>
       </div>
 

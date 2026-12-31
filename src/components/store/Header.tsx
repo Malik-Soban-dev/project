@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowIcon, BagIcon, CloseIcon, HeartIcon, LockIcon, MenuIcon, SearchIcon } from "@/components/brand/icons";
 import { LogoTag } from "@/components/brand/Logo";
+import { RibbonKnot } from "@/components/brand/Ribbon";
 import type { CategoryWithCount } from "@/lib/catalog";
 import { DEPARTMENTS } from "@/lib/store-config";
 import { Dialog } from "./Dialog";
@@ -133,8 +134,11 @@ export function Header({ categories, announcements }: { categories: CategoryWith
           <span className="inline-flex items-center gap-2 text-[0.95rem]"><LockIcon width={18} /> Secure</span>
         </div>
         <Link href="/" ref={tag} aria-label="AASRA, home" className="absolute left-1/2 top-0 block w-[4.4rem] -translate-x-1/2 origin-top pt-3">
-          <span aria-hidden className="thread absolute left-1/2 top-0 h-7 -translate-x-1/2" />
-          <LogoTag className="relative w-full drop-shadow-[0_8px_14px_rgba(51,6,15,0.28)]" />
+          <span aria-hidden className="ribbon absolute left-1/2 top-0 h-7 w-[6px] -translate-x-1/2" />
+          <span className="relative block">
+            <LogoTag className="relative w-full drop-shadow-[0_8px_14px_rgba(51,6,15,0.28)]" />
+            <RibbonKnot className="pointer-events-none absolute left-1/2 top-[10%] z-10 h-auto w-[56%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_5px_rgba(51,6,15,0.4)]" />
+          </span>
         </Link>
       </header>
     );
@@ -204,8 +208,11 @@ export function Header({ categories, announcements }: { categories: CategoryWith
               scrolled ? "w-[2.95rem]" : home ? "w-[4.6rem] lg:w-[7.2rem]" : "w-[4.2rem] lg:w-[4.8rem]"
             }`}
           >
-            <span aria-hidden className="thread absolute left-1/2 top-0 h-7 -translate-x-1/2" />
-            <LogoTag className="relative w-full drop-shadow-[0_8px_14px_rgba(51,6,15,0.28)]" />
+            <span aria-hidden className="ribbon absolute left-1/2 top-0 h-7 w-[5px] -translate-x-1/2 lg:w-[7px]" />
+            <span className="relative block">
+              <LogoTag className="relative w-full drop-shadow-[0_8px_14px_rgba(51,6,15,0.28)]" />
+              <RibbonKnot className="pointer-events-none absolute left-1/2 top-[10%] z-10 h-auto w-[54%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_5px_rgba(51,6,15,0.4)]" />
+            </span>
           </Link>
         </div>
 
