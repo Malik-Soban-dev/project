@@ -134,6 +134,15 @@
   width: 1.5px;
 }
 
+/* The hero tag's ribbon: a flat satin band, lit down the middle, with a
+   grosgrain rib and a soft shadow so it sits off the photograph. */
+@utility hero-ribbon {
+  background:
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 0 2px, rgba(0, 0, 0, 0.07) 2px 4px),
+    linear-gradient(to right, #8f1d0c 0%, #c93316 22%, #ff7a57 47%, #de3f24 66%, #8f1d0c 100%);
+  box-shadow: 3px 2px 8px rgba(51, 6, 15, 0.45);
+}
+
 /* ---------------------------------------------------------------- motion */
 
 @keyframes swing {
