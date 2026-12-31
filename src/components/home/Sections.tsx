@@ -17,8 +17,9 @@ import { ChapterBuy } from "./ChapterBuy";
 /* --------------------------------------------------------------- hero */
 
 /**
- * Two houses side by side in swapped colours: one built from words on blue,
- * one built from a photograph on red. The logo tag hangs where they meet.
+ * Two houses side by side in swapped colours — on every screen, never stacked:
+ * one built from words on blue (left), one built from a photograph on red
+ * (right). The logo tag hangs where they meet.
  */
 export function Hero({ lines, text, image, imageAlt, cta, tagged, s }: {
   lines: string[];
@@ -32,22 +33,22 @@ export function Hero({ lines, text, image, imageAlt, cta, tagged, s }: {
   const say = lines.join(" ");
   const off = tagged ? percentOff(tagged.priceCents, tagged.compareAtCents) : 0;
   return (
-    <section className="-mt-16 lg:grid lg:h-[calc(100svh-var(--top,2.25rem))] lg:max-h-[62rem] lg:min-h-[38rem] lg:grid-cols-2">
-      <div className="flex flex-col bg-dip px-5 pt-[7.4rem] sm:px-8 lg:min-h-0 lg:px-10 lg:pt-[6.2rem]">
-        <div className="max-w-[25rem] lg:pr-6">
-          <p className="text-pretty text-[1.12rem] leading-snug lg:text-[1.2rem]">{text}</p>
-          <div className="mt-5">{cta}</div>
+    <section className="-mt-16 grid min-h-[calc(100svh-var(--top,2.25rem))] grid-cols-2 lg:max-h-[62rem]">
+      <div className="flex min-w-0 flex-col bg-dip px-4 pt-[7.4rem] sm:px-8 lg:px-10 lg:pt-[6.2rem]">
+        <div className="max-w-[25rem] [&_.btn]:max-w-full [&_.btn]:px-4 [&_.btn]:text-[0.95rem] sm:[&_.btn]:px-[1.6rem] sm:[&_.btn]:text-base lg:pr-6">
+          <p className="text-pretty text-[0.95rem] leading-snug sm:text-[1.12rem] lg:text-[1.2rem]">{text}</p>
+          <div className="mt-4 sm:mt-5">{cta}</div>
         </div>
-        <h1 className="mt-7 flex items-end lg:min-h-0 lg:flex-1">
-          <Gable lines={lines} width={620} wall={lines.length > 2 ? 132 : lines.length === 2 ? 190 : 330} roof={180} label={say} align="xMinYMax meet" className="w-full text-lac lg:h-full" />
+        <h1 className="mt-5 flex min-h-0 flex-1 items-end sm:mt-7">
+          <Gable lines={lines} width={620} wall={lines.length > 2 ? 132 : lines.length === 2 ? 190 : 330} roof={180} label={say} align="xMinYMax meet" className="h-full w-full text-lac" />
         </h1>
       </div>
-      <div className="on-lac relative h-[128vw] overflow-hidden bg-lac sm:h-[92vw] lg:h-auto">
-        <div className="gable-tall absolute inset-x-[7%] bottom-0 top-[9%] overflow-hidden bg-lac-mid lg:inset-x-[11%] lg:top-[12%]">
-          <Img src={image} alt={imageAlt} label={say} eager sizes="(min-width:1024px) 42vw, 90vw" className="size-full object-cover object-[50%_30%]" />
+      <div className="on-lac relative min-w-0 overflow-hidden bg-lac">
+        <div className="gable-tall absolute inset-x-[5%] bottom-0 top-[9%] overflow-hidden bg-lac-mid sm:inset-x-[7%] lg:inset-x-[11%] lg:top-[12%]">
+          <Img src={image} alt={imageAlt} label={say} eager sizes="(min-width:1024px) 42vw, 46vw" className="size-full object-cover object-[50%_30%]" />
         </div>
         {tagged && (
-          <Link href={`/p/${tagged.slug}`} className="drop-in group absolute right-[5%] top-0 pt-[36%] lg:right-[5.5%] lg:top-16 lg:pt-[9.5rem]">
+          <Link href={`/p/${tagged.slug}`} className="drop-in group absolute right-[5%] top-16 lg:right-[5.5%]">
             <span aria-hidden className="thread absolute bottom-[4.5rem] left-1/2 top-0 -translate-x-1/2" />
             <PriceTag price={money(tagged.priceCents, s.currency)} was={off ? money(tagged.compareAtCents!, s.currency) : null} note={tagged.title} className="relative" />
           </Link>
