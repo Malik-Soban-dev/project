@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CashIcon, ChatIcon, CheckIcon, ChevronIcon, HeartIcon, LockIcon, PlusIcon, ReturnIcon, RulerIcon, ShareIcon, Stars, TruckIcon } from "@/components/brand/icons";
 import { RibbonKnot } from "@/components/brand/Ribbon";
+import { Select } from "@/components/ui/Select";
 import { Img } from "@/components/Img";
 import { Dialog } from "@/components/store/Dialog";
 import { FitFinder } from "@/components/store/FitFinder";
@@ -143,10 +144,7 @@ function TakeBoth({ pairings }: { pairings: ProductCard[] }) {
           <p className="line-clamp-2 text-[0.96rem] font-medium leading-snug">{self ? "A second one, any size or colour" : other.title}</p>
           <p className="tnum text-[0.92rem] text-lac-soft">{money(second)}</p>
           {choices.length > 1 && (
-            <select aria-label="Size of the second piece" value={chosen ? String(chosen.id) : ""} onChange={(e) => { setPick((x) => ({ ...x, [key]: e.target.value })); setNote(""); }} className="mt-1 h-10 max-w-full rounded-md border-[1.5px] border-dip-deep bg-paper px-2 text-[0.95rem]">
-              <option value="" disabled>Size</option>
-              {choices.map((v) => <option key={v.id} value={v.id}>{self && v.color ? `${v.color}, ${v.size}` : v.size}</option>)}
-            </select>
+            <Select label="Size of the second piece" value={chosen ? String(chosen.id) : ""} onChange={(v) => { setPick((x) => ({ ...x, [key]: v })); setNote(""); }} className="relative mt-1 block max-w-full" triggerClassName="h-10 rounded-md border-[1.5px] border-dip-deep bg-paper px-2 text-[0.95rem] focus:border-lac" options={[{ value: "", label: "Size", disabled: true }, ...choices.map((v) => ({ value: String(v.id), label: self && v.color ? `${v.color}, ${v.size}` : v.size }))]} />
           )}
         </div>
       </div>
@@ -400,10 +398,7 @@ export function StickyBuy({ early }: { early?: boolean }) {
           <p className="tnum text-[0.95rem] text-lac-soft">{money(price)}</p>
         </div>
         {sizes.length > 1 && (
-          <select value={size} onChange={(e) => setSize(e.target.value)} aria-label="Size" className="h-12 w-[5.2rem] shrink-0 rounded-md border-[1.5px] border-dip-deep bg-mist px-2 font-medium sm:w-auto">
-            <option value="" disabled>Size</option>
-            {sizes.map((v) => <option key={v.id} value={v.size} disabled={!inStock(v)}>{v.size}{inStock(v) ? "" : " (sold out)"}</option>)}
-          </select>
+          <Select label="Size" value={size} onChange={setSize} className="relative w-[5.2rem] shrink-0 sm:w-auto" triggerClassName="h-12 rounded-md border-[1.5px] border-dip-deep bg-mist px-2 font-medium focus:border-lac" options={[{ value: "", label: "Size", disabled: true }, ...sizes.map((v) => ({ value: v.size, label: `${v.size}${inStock(v) ? "" : " (sold out)"}`, disabled: !inStock(v) }))]} />
         )}
         <button type="button" onClick={add} className="btn btn-lac min-h-12 shrink-0 px-5">{justAdded ? "Added" : "Add to bag"}</button>
       </div>

@@ -8,6 +8,7 @@ import { MinusIcon, PlusIcon, TagIcon, TrashIcon } from "@/components/brand/icon
 import { Img } from "@/components/Img";
 import type { ProductCard } from "@/lib/catalog";
 import { bySize, closestSize, estimateSize } from "@/lib/sizes";
+import { Select } from "@/components/ui/Select";
 import { Dialog } from "./Dialog";
 import { inStock, toLine } from "./ProductCard";
 import { useStore } from "./StoreProvider";
@@ -44,10 +45,7 @@ export function Suggestion({ p }: { p: ProductCard }) {
         <p className="tnum text-[0.92rem] text-lac-soft">{money(p.priceCents)}</p>
       </div>
       {sizes.length > 1 && (
-        <select value={size} onChange={(e) => setSize(e.target.value)} aria-label={`Size of ${p.title}`} className="h-11 rounded-md border-[1.5px] border-dip-deep bg-paper px-2 text-[0.95rem]">
-          <option value="" disabled>Size</option>
-          {sizes.map((v) => <option key={v.id} value={v.size}>{v.size}</option>)}
-        </select>
+        <Select label={`Size of ${p.title}`} value={size} onChange={setSize} className="relative shrink-0" triggerClassName="h-11 rounded-md border-[1.5px] border-dip-deep bg-paper px-2 text-[0.95rem] focus:border-lac" options={[{ value: "", label: "Size", disabled: true }, ...sizes.map((v) => ({ value: v.size, label: v.size }))]} />
       )}
       <button type="button" disabled={!pick} onClick={() => pick && add(toLine(p, pick))} className="btn btn-lac btn-sm shrink-0">Add</button>
     </li>

@@ -9,6 +9,7 @@ import { useStore } from "@/components/store/StoreProvider";
 import type { Facets } from "@/lib/catalog";
 import { estimateSize } from "@/lib/sizes";
 import { DEPARTMENTS, SORTS } from "@/lib/store-config";
+import { Select } from "@/components/ui/Select";
 import { InlineSelect } from "./InlineSelect";
 
 type Patch = Record<string, string | null>;
@@ -133,9 +134,7 @@ export function FilterBar({ facets, total, view }: { facets: Facets; total: numb
               </button>
             ))}
           </div>
-          <select aria-label="Sort by" value={params.get("sort") ?? "featured"} onChange={(e) => go({ sort: e.target.value === "featured" ? null : e.target.value })} className="hidden h-11 shrink-0 rounded-md bg-transparent px-2 text-[0.98rem] font-medium hover:bg-dip/50 sm:block">
-            {SORTS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-          </select>
+          <Select label="Sort by" value={params.get("sort") ?? "featured"} onChange={(v) => go({ sort: v === "featured" ? null : v })} className="relative hidden shrink-0 sm:block" panelAlign="right" triggerClassName="h-11 rounded-md px-2 text-[0.98rem] font-medium hover:bg-dip/50 focus:bg-dip/50" options={SORTS.map((o) => ({ value: o.id, label: o.label }))} />
           <button type="button" onClick={() => setOpen(true)} className="btn btn-line btn-sm shrink-0"><FilterIcon width={19} /> Filter{chips.length ? ` (${chips.length})` : ""}</button>
         </div>
       </div>
@@ -144,7 +143,7 @@ export function FilterBar({ facets, total, view }: { facets: Facets; total: numb
         <div className={`flex-1 space-y-8 overflow-y-auto px-5 pb-8 pt-2 transition-opacity sm:px-6 ${pending ? "opacity-60" : ""}`}>
           <section className="sm:hidden">
             <h3 className="mb-2.5 font-semibold">Sort by</h3>
-            <select value={params.get("sort") ?? "featured"} onChange={(e) => go({ sort: e.target.value === "featured" ? null : e.target.value })} className="field" aria-label="Sort by">{SORTS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}</select>
+            <Select label="Sort by" value={params.get("sort") ?? "featured"} onChange={(v) => go({ sort: v === "featured" ? null : v })} options={SORTS.map((o) => ({ value: o.id, label: o.label }))} />
           </section>
           {facets.sizes.length > 1 && (
             <section>

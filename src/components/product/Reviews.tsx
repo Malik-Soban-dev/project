@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { CheckIcon, StarIcon, Stars } from "@/components/brand/icons";
 import { Dialog } from "@/components/store/Dialog";
+import { Select } from "@/components/ui/Select";
 import type { Review } from "@/lib/catalog";
 import { api } from "@/lib/client";
 import { FIT_LABEL } from "@/lib/store-config";
@@ -48,7 +49,7 @@ function WriteReview({ productId, title, open, onClose }: { productId: number; t
             <label className="block"><span className="mb-1 block font-medium">How does it fit and feel?</span><textarea rows={4} className="field" value={f.body} onChange={(e) => set("body", e.target.value)} aria-invalid={error?.field === "body"} /></label>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block"><span className="mb-1 block font-medium">In a few words</span><input className="field" value={f.title} onChange={(e) => set("title", e.target.value)} /></label>
-              <label className="block"><span className="mb-1 block font-medium">Sizing</span><select className="field" value={f.fit} onChange={(e) => set("fit", e.target.value)}>{Object.entries(FIT_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+              <label className="block"><span className="mb-1 block font-medium">Sizing</span><Select label="Sizing" value={f.fit} onChange={(v) => set("fit", v)} options={Object.entries(FIT_LABEL).map(([k, v]) => ({ value: k, label: v }))} /></label>
               <label className="block"><span className="mb-1 block font-medium">Order number</span><input className="field" placeholder="A1001" value={f.order} onChange={(e) => set("order", e.target.value)} aria-invalid={error?.field === "order"} /></label>
               <label className="block"><span className="mb-1 block font-medium">Order email</span><input type="email" className="field" value={f.email} onChange={(e) => set("email", e.target.value)} aria-invalid={error?.field === "email"} /></label>
             </div>

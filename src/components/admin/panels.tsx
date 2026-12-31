@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Img } from "@/components/Img";
+import { Select } from "@/components/ui/Select";
 import { ThreadProgress } from "@/components/store/BagDrawer";
 import { api } from "@/lib/client";
 import { parseCsv, rowsToProducts, type ImportProduct } from "@/lib/csv";
@@ -36,7 +37,7 @@ export function PieceTable({ rows, total, page, pages }: { rows: PieceRow[]; tot
     <>
       <div className="mb-4 flex flex-wrap items-center gap-2.5">
         <form className="min-w-0 flex-1 basis-60" onSubmit={(e) => { e.preventDefault(); go({ q }); }}><input type="search" className="field" aria-label="Search pieces" placeholder="Search by name" value={q} onChange={(e) => setQ(e.target.value)} /></form>
-        <select className="field !w-auto" aria-label="Status" value={params.get("status") ?? ""} onChange={(e) => go({ status: e.target.value })}><option value="">All</option><option value="active">In the shop</option><option value="draft">Drafts</option><option value="low">Low or sold out</option></select>
+        <Select label="Status" value={params.get("status") ?? ""} onChange={(v) => go({ status: v })} className="relative block w-auto" options={[{ value: "", label: "All" }, { value: "active", label: "In the shop" }, { value: "draft", label: "Drafts" }, { value: "low", label: "Low or sold out" }]} />
       </div>
       {picked.length > 0 && (
         <div className="rise-in sticky top-2 z-20 mb-4 flex flex-wrap items-center gap-2 rounded-lg bg-lac px-4 py-2.5 text-khadi on-lac">
@@ -232,7 +233,7 @@ export function DiscountList({ rows }: { rows: DiscountRow[] }) {
       <Panel title="New code" className="xl:self-start">
         <form key={n} className="space-y-4" onSubmit={async (e) => { e.preventDefault(); const value = f.kind === "fixed" ? Math.round((parseFloat(f.value) || 0) * 100) : parseInt(f.value, 10) || 0; if (await run("discount.save", { ...f, value, minSubtotalCents: f.min ?? 0 }, "Code saved")) { setF(blank); setN(n + 1); } }}>
           <Field label="Code"><input className="field uppercase" value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })} placeholder="MONSOON15" /></Field>
-          <div className="grid grid-cols-2 gap-3"><Field label="Takes off"><select className="field" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}><option value="percent">A percentage</option><option value="fixed">An amount</option><option value="shipping">Delivery cost</option></select></Field>{f.kind !== "shipping" && <Field label={f.kind === "percent" ? "Percent" : currency}><input className="field" inputMode="decimal" value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} /></Field>}</div>
+          <div className="grid grid-cols-2 gap-3"><Field label="Takes off"><Select label="Takes off" value={f.kind} onChange={(v) => setF({ ...f, kind: v })} options={[{ value: "percent", label: "A percentage" }, { value: "fixed", label: "An amount" }, { value: "shipping", label: "Delivery cost" }]} /></Field>{f.kind !== "shipping" && <Field label={f.kind === "percent" ? "Percent" : currency}><input className="field" inputMode="decimal" value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} /></Field>}</div>
           <Field label="Minimum bag"><MoneyInput value={f.min} onChange={(min) => setF({ ...f, min })} placeholder="None" /></Field>
           <div className="grid grid-cols-2 gap-3"><Field label="Uses allowed"><input className="field" inputMode="numeric" placeholder="No limit" value={f.usageLimit} onChange={(e) => setF({ ...f, usageLimit: e.target.value.replace(/\D/g, "") })} /></Field><Field label="Last day"><input type="date" className="field" value={f.endsAt} onChange={(e) => setF({ ...f, endsAt: e.target.value })} /></Field></div>
           <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-lac" checked={f.firstOrderOnly} onChange={(e) => setF({ ...f, firstOrderOnly: e.target.checked })} /> First order only</label>
@@ -318,7 +319,7 @@ export function SettingsForm({ initial, cards, emails }: { initial: StoreSetting
         </Panel>
         <Panel title="Money">
           <div className="space-y-4">
-            <Field label="Currency" hint="Changes the symbol. Existing prices keep their numbers, so set this before adding pieces."><select className="field" value={s.currency} onChange={(e) => set("currency", e.target.value)}>{CURRENCIES.map((c) => <option key={c.code} value={c.code}>{c.label} ({c.code})</option>)}</select></Field>
+            <Field label="Currency" hint="Changes the symbol. Existing prices keep their numbers, so set this before adding pieces."><Select label="Currency" value={s.currency} onChange={(v) => set("currency", v)} options={CURRENCIES.map((c) => ({ value: c.code, label: `${c.label} (${c.code})` }))} /></Field>
             <div className="rounded-md bg-khadi px-4 py-3 text-kohl">{cards ? "Card payments are on, through Stripe." : <>Card payments are off. Add <strong>STRIPE_SECRET_KEY</strong> to your environment variables and they switch on.</>}</div>
             {check("codEnabled", "Offer pay on delivery")}
             {s.codEnabled && cash("codFeeCents", "Pay on delivery fee")}
@@ -328,12 +329,12 @@ export function SettingsForm({ initial, cards, emails }: { initial: StoreSetting
         <Panel title="Delivery" hint="Every date in the shop is worked out from these. Set them to what your suppliers really manage.">
           <div className="grid gap-4 sm:grid-cols-2">
             {num("handlingDays", "Working days to send")}
-            <Field label="Order cut-off" hint="Orders before this hour count as today."><select className="field" value={s.cutoffHour} onChange={(e) => set("cutoffHour", Number(e.target.value))}>{Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{String(h).padStart(2, "0")}:00</option>)}</select></Field>
+            <Field label="Order cut-off" hint="Orders before this hour count as today."><Select label="Order cut-off" value={String(s.cutoffHour)} onChange={(v) => set("cutoffHour", Number(v))} options={Array.from({ length: 24 }, (_, h) => ({ value: String(h), label: `${String(h).padStart(2, "0")}:00` }))} /></Field>
             {num("transitMinDays", "Fastest delivery, days")}{num("transitMaxDays", "Slowest delivery, days")}
             {cash("standardShippingCents", "Standard delivery")}{cash("freeShippingCents", "Free delivery over", "0 turns it off.")}
             <div className="sm:col-span-2">{check("expressEnabled", "Offer express")}</div>
             {s.expressEnabled && <>{cash("expressShippingCents", "Express delivery")}<div className="grid grid-cols-2 gap-3">{num("expressMinDays", "From, days")}{num("expressMaxDays", "To, days")}</div></>}
-            <Field label="Time zone" className="sm:col-span-2"><select className="field" value={s.timezone} onChange={(e) => set("timezone", e.target.value)}>{[...new Set([s.timezone, "UTC", ...zones])].map((z) => <option key={z}>{z}</option>)}</select></Field>
+            <Field label="Time zone" className="sm:col-span-2"><Select label="Time zone" value={s.timezone} onChange={(v) => set("timezone", v)} options={[...new Set([s.timezone, "UTC", ...zones])].map((z) => ({ value: z, label: z }))} /></Field>
           </div>
         </Panel>
         <Panel title="Winning people over">

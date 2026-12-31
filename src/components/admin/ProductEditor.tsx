@@ -6,6 +6,7 @@ import { useMemo, useRef, useState } from "react";
 import { Gable } from "@/components/brand/Gable";
 import { ArrowIcon, CloseIcon, UploadIcon } from "@/components/brand/icons";
 import { Img } from "@/components/Img";
+import { Select } from "@/components/ui/Select";
 import type { Highlight, ProductImage } from "@/db/schema";
 import { guessColor } from "@/lib/colors";
 import { tidyTitle } from "@/lib/csv";
@@ -180,10 +181,7 @@ export function ProductEditor({ initial, categories }: { initial: EditorProduct;
                     <button type="button" aria-label="Move earlier" disabled={i === 0} onClick={() => move(i, -1)} className="grid size-9 place-items-center rounded hover:bg-dip/60 disabled:opacity-30"><ArrowIcon width={16} className="rotate-180" /></button>
                     <button type="button" aria-label="Move later" disabled={i === p.images.length - 1} onClick={() => move(i, 1)} className="grid size-9 place-items-center rounded hover:bg-dip/60 disabled:opacity-30"><ArrowIcon width={16} /></button>
                     {colors.length > 1 && (
-                      <select aria-label="Colour shown in this photo" className="h-9 min-w-0 flex-1 rounded border border-dip-deep bg-paper px-1 text-[0.85rem]" value={img.color ?? ""} onChange={(e) => set("images", p.images.map((x, n) => (n === i ? { ...x, color: e.target.value || undefined } : x)))}>
-                        <option value="">Any colour</option>
-                        {colors.map(([c]) => <option key={c} value={c}>{c}</option>)}
-                      </select>
+                      <Select label="Colour shown in this photo" value={img.color ?? ""} onChange={(v) => set("images", p.images.map((x, n) => (n === i ? { ...x, color: v || undefined } : x)))} className="relative min-w-0 flex-1" triggerClassName="h-9 rounded border border-dip-deep bg-paper px-2 text-[0.85rem] focus:border-lac" options={[{ value: "", label: "Any colour" }, ...colors.map(([c]) => ({ value: c, label: c }))]} />
                     )}
                   </div>
                 </li>
@@ -272,7 +270,7 @@ export function ProductEditor({ initial, categories }: { initial: EditorProduct;
 
         <Panel title="Fit, fabric and care">
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="How it runs" hint="The size finder adjusts for this."><select className="field" value={p.fit} onChange={(e) => set("fit", e.target.value)}>{Object.entries(FIT_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
+            <Field label="How it runs" hint="The size finder adjusts for this."><Select label="How it runs" value={p.fit} onChange={(v) => set("fit", v)} options={Object.entries(FIT_LABEL).map(([k, v]) => ({ value: k, label: v }))} /></Field>
             <Field label="Fit note"><input className="field" value={p.fitNote} onChange={(e) => set("fitNote", e.target.value)} placeholder="Our model is 175 cm and wears S." /></Field>
             <Field label="Fabric"><input className="field" value={p.material} onChange={(e) => set("material", e.target.value)} placeholder="100% cotton" /></Field>
             <Field label="Care"><input className="field" value={p.care} onChange={(e) => set("care", e.target.value)} placeholder="Machine wash cold." /></Field>
@@ -307,14 +305,10 @@ export function ProductEditor({ initial, categories }: { initial: EditorProduct;
         <Panel title="Where it lives">
           <div className="space-y-4">
             <Field label="Room">
-              <select className="field" value={newCategory ? "new" : (p.categoryId ?? "")} onChange={(e) => { if (e.target.value === "new") setNewCategory(" "); else { setNewCategory(""); set("categoryId", e.target.value ? Number(e.target.value) : null); } }}>
-                <option value="">None</option>
-                {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                <option value="new">New room</option>
-              </select>
+              <Select label="Room" value={newCategory ? "new" : String(p.categoryId ?? "")} onChange={(v) => { if (v === "new") setNewCategory(" "); else { setNewCategory(""); set("categoryId", v ? Number(v) : null); } }} options={[{ value: "", label: "None" }, ...categories.map((c) => ({ value: String(c.id), label: c.name })), { value: "new", label: "New room" }]} />
             </Field>
             {newCategory && <Field label="New room's name"><input autoFocus className="field" value={newCategory.trimStart()} onChange={(e) => { setNewCategory(e.target.value || " "); setDirty(true); }} /></Field>}
-            <Field label="For"><select className="field" value={p.department} onChange={(e) => set("department", e.target.value)}><option value="all">Everyone</option><option value="women">Women</option><option value="men">Men</option></select></Field>
+            <Field label="For"><Select label="For" value={p.department} onChange={(v) => set("department", v)} options={[{ value: "all", label: "Everyone" }, { value: "women", label: "Women" }, { value: "men", label: "Men" }]} /></Field>
             <Field label="Search words" hint="Separate with commas."><input className="field" defaultValue={p.tags.join(", ")} onBlur={(e) => set("tags", e.target.value.split(",").map((t) => t.trim()).filter(Boolean))} /></Field>
             <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-lac" checked={p.featured} onChange={(e) => set("featured", e.target.checked)} /> <span className="font-medium">Show it first</span></label>
           </div>

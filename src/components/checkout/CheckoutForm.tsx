@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Gable } from "@/components/brand/Gable";
 import { CashIcon, ChevronIcon, LockIcon, ReturnIcon } from "@/components/brand/icons";
 import { Img } from "@/components/Img";
+import { Select } from "@/components/ui/Select";
 import { CodeField } from "@/components/store/BagDrawer";
 import { useStore } from "@/components/store/StoreProvider";
 import { api, load, save, track, type ApiError } from "@/lib/client";
@@ -161,10 +162,7 @@ export function CheckoutForm({ countries, restored, cancelled, standard, express
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="country" className="mb-1 block font-medium">Country</label>
-              <select id="country" name="country" autoComplete="country-name" value={f.country} onChange={set("country")} aria-invalid={error?.field === "country"} className="field">
-                <option value="">Choose a country</option>
-                {countries.map((c) => <option key={c.code} value={c.name}>{c.name}</option>)}
-              </select>
+              <Select id="country" label="Country" value={f.country} onChange={(v) => set("country")({ target: { value: v } })} invalid={error?.field === "country"} options={[{ value: "", label: "Choose a country" }, ...countries.map((c) => ({ value: c.name, label: c.name }))]} />
               {error?.field === "country" && <p role="alert" className="mt-1.5 text-[0.95rem] text-sindoor-deep">{error.message}</p>}
             </div>
             {field("address1", "Street address", { autoComplete: "address-line1" })}
