@@ -31,7 +31,6 @@
 
 :root {
   color-scheme: light;
-  scrollbar-color: var(--color-lac) var(--color-dip);
   --gable-card: polygon(43.37% 1.76%,46.02% 1.20%,48.67% 0.92%,51.33% 0.92%,53.98% 1.20%,56.63% 1.76%,95.27% 12.02%,96.97% 12.63%,98.30% 13.45%,99.24% 14.49%,99.81% 15.73%,100.00% 17.19%,100.00% 98.13%,99.90% 98.80%,99.62% 99.33%,99.14% 99.70%,98.46% 99.93%,97.60% 100.00%,2.40% 100.00%,1.54% 99.93%,0.86% 99.70%,0.38% 99.33%,0.10% 98.80%,0.00% 98.13%,0.00% 17.19%,0.19% 15.73%,0.76% 14.49%,1.70% 13.45%,3.03% 12.63%,4.73% 12.02%);
   --gable-tall: polygon(43.69% 2.16%,46.21% 1.47%,48.74% 1.13%,51.26% 1.13%,53.79% 1.47%,56.31% 2.16%,95.49% 15.60%,97.12% 16.30%,98.38% 17.16%,99.28% 18.18%,99.82% 19.37%,100.00% 20.71%,100.00% 98.57%,99.92% 99.09%,99.68% 99.49%,99.28% 99.77%,98.72% 99.94%,98.00% 100.00%,2.00% 100.00%,1.28% 99.94%,0.72% 99.77%,0.32% 99.49%,0.08% 99.09%,0.00% 98.57%,0.00% 20.71%,0.18% 19.37%,0.72% 18.18%,1.62% 17.16%,2.88% 16.30%,4.51% 15.60%);
   --gable-wide: polygon(44.29% 2.54%,46.57% 1.73%,48.86% 1.32%,51.14% 1.32%,53.43% 1.73%,55.71% 2.54%,96.19% 20.53%,97.56% 21.36%,98.63% 22.50%,99.39% 23.95%,99.85% 25.71%,100.00% 27.78%,100.00% 97.78%,99.94% 98.58%,99.74% 99.20%,99.42% 99.64%,98.98% 99.91%,98.40% 100.00%,1.60% 100.00%,1.02% 99.91%,0.58% 99.64%,0.26% 99.20%,0.06% 98.58%,0.00% 97.78%,0.00% 27.78%,0.15% 25.71%,0.61% 23.95%,1.37% 22.50%,2.44% 21.36%,3.81% 20.53%);
@@ -71,32 +70,6 @@
   ::selection {
     background: var(--color-lac);
     color: var(--color-khadi);
-  }
-  /* Every scrollbar on the site wears the house colours: a lac pill floating
-     on a thinned dip track (the transparent border is the gap), sindoor when
-     hovered or held. Applies to the page itself and every inner scroller —
-     rails, drawers, dialogs, dropdown menus, tables and textareas. */
-  ::-webkit-scrollbar {
-    width: 11px;
-    height: 11px;
-  }
-  ::-webkit-scrollbar-track {
-    background: color-mix(in srgb, var(--color-dip) 45%, transparent);
-  }
-  ::-webkit-scrollbar-thumb {
-    background-color: var(--color-lac);
-    background-clip: padding-box;
-    border: 3px solid transparent;
-    border-radius: 999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-sindoor-deep);
-  }
-  ::-webkit-scrollbar-thumb:active {
-    background-color: var(--color-sindoor);
-  }
-  ::-webkit-scrollbar-corner {
-    background: transparent;
   }
   ::placeholder {
     color: color-mix(in srgb, var(--color-lac-deep) 62%, transparent);
@@ -313,11 +286,10 @@
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x proximity;
-    scrollbar-width: thin;
+    scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
-  .rail-scroll::-webkit-scrollbar { height: 8px; }
-  .rail-scroll::-webkit-scrollbar-thumb { border-width: 2px; }
+  .rail-scroll::-webkit-scrollbar { display: none; }
   .bleed-row {
     --edge: 1.25rem;
     padding-inline: var(--edge);
