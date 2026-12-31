@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+/*
+  Palette, named for the dye house:
+  lac      the resin that dyes cloth deep red
+  dip      indigo's first dip, and the wall behind every campaign photo
+  mist     the page: dip, thinned with water
+  khadi    the bone of the logo's swing tag
+  kohl     the logo's ink
+  sindoor  the thread. Used only where something is tied, moving or on sale
+*/
+@theme {
+  --color-lac: #4a0c1e;
+  --color-lac-deep: #33060f;
+  --color-lac-mid: #6b2136;
+  --color-lac-soft: #6f3846;
+  --color-dip: #bdcdd9;
+  --color-dip-deep: #8fa8b8;
+  --color-dip-line: #a9bccaa6;
+  --color-mist: #e8eef2;
+  --color-paper: #f6f9fa;
+  --color-khadi: #f4ede0;
+  --color-kohl: #2d2b29;
+  --color-sindoor: #de3f24;
+  --color-sindoor-deep: #a82410;
+  --color-moss: #2f5d46;
+  --font-sans: var(--font-mona), "Helvetica Neue", Arial, sans-serif;
+  --ease-hang: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --breakpoint-xs: 26rem;
+}
+
+:root {
+  color-scheme: light;
+  scrollbar-color: var(--color-lac) var(--color-dip);
+  --gable-card: polygon(43.37% 1.76%,46.02% 1.20%,48.67% 0.92%,51.33% 0.92%,53.98% 1.20%,56.63% 1.76%,95.27% 12.02%,96.97% 12.63%,98.30% 13.45%,99.24% 14.49%,99.81% 15.73%,100.00% 17.19%,100.00% 98.13%,99.90% 98.80%,99.62% 99.33%,99.14% 99.70%,98.46% 99.93%,97.60% 100.00%,2.40% 100.00%,1.54% 99.93%,0.86% 99.70%,0.38% 99.33%,0.10% 98.80%,0.00% 98.13%,0.00% 17.19%,0.19% 15.73%,0.76% 14.49%,1.70% 13.45%,3.03% 12.63%,4.73% 12.02%);
+  --gable-tall: polygon(43.69% 2.16%,46.21% 1.47%,48.74% 1.13%,51.26% 1.13%,53.79% 1.47%,56.31% 2.16%,95.49% 15.60%,97.12% 16.30%,98.38% 17.16%,99.28% 18.18%,99.82% 19.37%,100.00% 20.71%,100.00% 98.57%,99.92% 99.09%,99.68% 99.49%,99.28% 99.77%,98.72% 99.94%,98.00% 100.00%,2.00% 100.00%,1.28% 99.94%,0.72% 99.77%,0.32% 99.49%,0.08% 99.09%,0.00% 98.57%,0.00% 20.71%,0.18% 19.37%,0.72% 18.18%,1.62% 17.16%,2.88% 16.30%,4.51% 15.60%);
+  --gable-wide: polygon(44.29% 2.54%,46.57% 1.73%,48.86% 1.32%,51.14% 1.32%,53.43% 1.73%,55.71% 2.54%,96.19% 20.53%,97.56% 21.36%,98.63% 22.50%,99.39% 23.95%,99.85% 25.71%,100.00% 27.78%,100.00% 97.78%,99.94% 98.58%,99.74% 99.20%,99.42% 99.64%,98.98% 99.91%,98.40% 100.00%,1.60% 100.00%,1.02% 99.91%,0.58% 99.64%,0.26% 99.20%,0.06% 98.58%,0.00% 97.78%,0.00% 27.78%,0.15% 25.71%,0.61% 23.95%,1.37% 22.50%,2.44% 21.36%,3.81% 20.53%);
+  --gable-tag: polygon(37.14% 6.33%,42.28% 4.30%,47.43% 3.29%,52.57% 3.29%,57.72% 4.30%,62.86% 6.33%,88.85% 19.11%,92.87% 21.51%,95.99% 24.32%,98.22% 27.55%,99.55% 31.19%,100.00% 35.25%,100.00% 95.08%,99.76% 96.85%,99.04% 98.23%,97.84% 99.21%,96.16% 99.80%,94.00% 100.00%,6.00% 100.00%,3.84% 99.80%,2.16% 99.21%,0.96% 98.23%,0.24% 96.85%,0.00% 95.08%,0.00% 35.25%,0.45% 31.19%,1.78% 27.55%,4.01% 24.32%,7.13% 21.51%,11.15% 19.11%);
+  --gable-mini: polygon(38.42% 6.67%,43.05% 4.54%,47.68% 3.47%,52.32% 3.47%,56.95% 4.54%,61.58% 6.67%,90.08% 23.10%,93.65% 25.56%,96.43% 28.38%,98.41% 31.56%,99.60% 35.09%,100.00% 38.98%,100.00% 91.53%,99.60% 94.58%,98.40% 96.95%,96.40% 98.64%,93.60% 99.66%,90.00% 100.00%,10.00% 100.00%,6.40% 99.66%,3.60% 98.64%,1.60% 96.95%,0.40% 94.58%,0.00% 91.53%,0.00% 38.98%,0.40% 35.09%,1.59% 31.56%,3.57% 28.38%,6.35% 25.56%,9.92% 23.10%);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-mist);
+    color: var(--color-lac-deep);
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button:not(:disabled),
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sindoor);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* Search fields: drop the OS cancel button; the field's own styling carries it. */
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  ::selection {
+    background: var(--color-lac);
+    color: var(--color-khadi);
+  }
+  /* Visible scrollbars wear the house colours: a lac pill floating on a
+     thinned dip track (the transparent border is the gap), sindoor-deep on
+     hover, sindoor while held. This covers the page itself and every inner
+     scroller that shows a bar — dropdown menus, drawers, dialogs, tables,
+     textareas. The rails are untouched: .rail-scroll below still hides
+     theirs completely in both engines. */
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: color-mix(in srgb, var(--color-dip) 45%, transparent);
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-lac);
+    background-clip: padding-box;
+    border: 3px solid transparent;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-sindoor-deep);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-sindoor);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::placeholder {
+    color: color-mix(in srgb, var(--color-lac-deep) 62%, transparent);
+    opacity: 1;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* ---------------------------------------------------------- type voices */
+
+/* The wide voice. Sits low and broad beside the tall lettering, as FASHION does under the logo. */
+@utility wide {
+  font-stretch: 125%;
+  letter-spacing: -0.022em;
+  line-height: 1.04;
+  font-weight: 620;
+  text-wrap: balance;
+}
+@utility semiwide {
+  font-stretch: 114%;
+  letter-spacing: -0.01em;
+}
+@utility narrow {
+  font-stretch: 80%;
+}
+/* Lining figures. Mona's tabular set swaps in a slashed zero, which reads as code on a price tag. */
+@utility tnum {
+  font-variant-numeric: lining-nums;
+}
+/* Words that widen when reached for. */
+@utility stretchy {
+  font-stretch: 100%;
+  transition: font-stretch 0.35s var(--ease-hang);
+  &:hover,
+  &:focus-visible,
+  .group:hover & {
+    font-stretch: 125%;
+  }
+}
+
+/* ------------------------------------------------------- gable silhouettes */
+
+@utility gable-card {
+  clip-path: var(--gable-card);
+}
+@utility gable-tall {
+  clip-path: var(--gable-tall);
+}
+@utility gable-wide {
+  clip-path: var(--gable-wide);
+}
+@utility gable-mini {
+  clip-path: var(--gable-mini);
+}
+
+/* The swing tag: a gable with a real hole punched through it. */
+@utility swing-tag {
+  clip-path: var(--gable-tag);
+  mask: radial-gradient(circle at 50% var(--hole-y, 15%), transparent var(--hole, 5px), #000 calc(var(--hole, 5px) + 0.6px));
+}
+
+/* The rope everything hangs from — the same twisted cord on every tag,
+   garland and connector across the site, so a hanging thing always reads
+   as hanging. Diagonal strand stripes over a cylindrical shade give the
+   twist; `rope` runs vertically, `rope-x` horizontally (the twist mirrors
+   so the handedness stays true when a drop meets a garland). Sindoor red
+   by default (the site sindoor); `rope-dip` is the pale-blue product
+   colourway — pair with the knot/bow of the same colourway. */
+@utility rope {
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(255, 255, 255, 0.32) 0 2px,
+      rgba(255, 255, 255, 0) 2px 4px,
+      rgba(0, 0, 0, 0.26) 4px 6px,
+      rgba(0, 0, 0, 0) 6px 8px),
+    linear-gradient(to right,
+      var(--rope-edge, #8f1d0c) 0%,
+      var(--rope-mid, #de3f24) 28%,
+      var(--rope-hi, #ff7a57) 47%,
+      var(--rope-mid, #de3f24) 72%,
+      var(--rope-edge, #8f1d0c) 100%);
+  box-shadow: 3px 2px 8px rgba(51, 6, 15, 0.45);
+}
+@utility rope-x {
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(255, 255, 255, 0.32) 0 2px,
+      rgba(255, 255, 255, 0) 2px 4px,
+      rgba(0, 0, 0, 0.26) 4px 6px,
+      rgba(0, 0, 0, 0) 6px 8px),
+    linear-gradient(to bottom,
+      var(--rope-edge, #8f1d0c) 0%,
+      var(--rope-mid, #de3f24) 30%,
+      var(--rope-hi, #ff7a57) 48%,
+      var(--rope-mid, #de3f24) 72%,
+      var(--rope-edge, #8f1d0c) 100%);
+  box-shadow: 0 2px 6px rgba(51, 6, 15, 0.35);
+}
+@utility rope-dip {
+  --rope-hi: #eef3f7;
+  --rope-mid: #bdcdd9;
+  --rope-edge: #8fa8b8;
+}
+
+/* ---------------------------------------------------------------- motion */
+
+@keyframes swing {
+  0% { rotate: 0deg; }
+  18% { rotate: 2.6deg; }
+  40% { rotate: -1.9deg; }
+  60% { rotate: 1.1deg; }
+  78% { rotate: -0.5deg; }
+  100% { rotate: 0deg; }
+}
+@keyframes drop {
+  0% { translate: 0 -46%; rotate: -5deg; }
+  45% { translate: 0 0; rotate: 5deg; }
+  65% { rotate: -3deg; }
+  82% { rotate: 1.4deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 14px; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes slide-in {
+  from { translate: 100% 0; }
+}
+@keyframes slide-up {
+  from { translate: 0 100%; }
+}
+@keyframes nudge {
+  0%, 100% { translate: 0; }
+  20%, 60% { translate: -5px; }
+  40%, 80% { translate: 5px; }
+}
+@keyframes stamp {
+  0% { opacity: 0; scale: 1.9; rotate: -20deg; }
+  60% { opacity: 1; scale: 0.94; }
+  100% { opacity: 1; scale: 1; rotate: -9deg; }
+}
+@keyframes ticker {
+  0%, 28% { translate: 0 0; opacity: 1; }
+  33% { translate: 0 -100%; opacity: 0; }
+  34%, 95% { translate: 0 100%; opacity: 0; }
+  100% { translate: 0 0; opacity: 1; }
+}
+
+@utility hang {
+  transform-origin: 50% -1.5rem;
+}
+@media (hover: hover) {
+  .hang-group:hover .hang {
+    animation: swing 1.5s var(--ease-hang);
+  }
+}
+@utility drop-in {
+  transform-origin: 50% 0;
+  animation: drop 1.5s var(--ease-hang) both;
+}
+@utility rise-in {
+  animation: rise 0.6s var(--ease-hang) both;
+}
+@utility fade-in {
+  animation: fade 0.25s ease-out both;
+}
+@utility panel-in {
+  animation: slide-in 0.38s var(--ease-hang) both;
+}
+@utility sheet-in {
+  animation: slide-up 0.38s var(--ease-hang) both;
+}
+@utility nudging {
+  animation: nudge 0.42s ease-in-out;
+}
+@utility stamp-in {
+  animation: stamp 0.55s 0.5s var(--ease-hang) both;
+}
+
+/* ------------------------------------------------------------- components */
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 0.4rem;
+    font-weight: 600;
+    font-stretch: 112%;
+    line-height: 1.15;
+    text-align: center;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, font-stretch 0.3s var(--ease-hang);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-lac { background: var(--color-lac); color: var(--color-khadi); }
+  .btn-lac:hover:not(:disabled) { background: var(--color-sindoor-deep); }
+  .btn-khadi { background: var(--color-khadi); color: var(--color-lac-deep); }
+  .btn-khadi:hover:not(:disabled) { background: #fff; }
+  .btn-line { border: 1.5px solid currentColor; }
+  .btn-line:hover:not(:disabled) { background: var(--color-lac); color: var(--color-khadi); border-color: var(--color-lac); }
+  .on-lac .btn-line:hover:not(:disabled) { background: var(--color-khadi); color: var(--color-lac-deep); border-color: var(--color-khadi); }
+  .btn-sm { min-height: 2.75rem; padding: 0.5rem 1.05rem; font-size: 0.925rem; }
+
+  .field {
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--color-dip-deep);
+    border-radius: 0.4rem;
+    background: var(--color-paper);
+    color: var(--color-lac-deep);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field:hover { border-color: var(--color-lac-soft); }
+  .field:focus { outline: none; border-color: var(--color-lac); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-lac) 16%, transparent); }
+  .field[aria-invalid="true"] { border-color: var(--color-sindoor-deep); }
+  textarea.field { line-height: 1.45; }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover { text-decoration-color: currentColor; }
+
+  .rail-scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .rail-scroll::-webkit-scrollbar { display: none; }
+  .bleed-row {
+    --edge: 1.25rem;
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+  }
+  @media (min-width: 40rem) { .bleed-row { --edge: 2rem; } }
+  @media (min-width: 64rem) { .bleed-row { --edge: max(2.5rem, calc((100vw - 96rem) / 2 + 2.5rem)); } }
+}
+
+/* White-background supplier photos sink into the page tint instead of sitting on it as boxes. */
+@utility sink {
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
