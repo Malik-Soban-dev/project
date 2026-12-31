@@ -74,12 +74,12 @@ export function ProductCard({ p, sizes = "(min-width:1024px) 25vw, 50vw", eager,
   return (
     <article className={`hang-group group relative ${rail ? "pt-6" : ""}`}>
       {rail && (
-        <>
-          <span aria-hidden className="absolute -left-3 right-[-0.75rem] top-0 h-[2px] bg-lac/80 sm:-left-4 sm:right-[-1rem]" />
-          <span aria-hidden className="ribbon absolute left-1/2 top-0 h-9 w-[7px] -translate-x-1/2" />
-        </>
+        <span aria-hidden className="rope-x rope-dip absolute -left-3 right-[-0.75rem] top-0 h-[6px] sm:-left-4 sm:right-[-1rem]" />
       )}
-      <div className={rail ? "hang" : ""}>
+      <div className={rail ? "hang relative" : ""}>
+        {rail && (
+          <span aria-hidden className="rope rope-dip absolute left-1/2 top-[-1.5rem] h-[2.35rem] w-[5px] -translate-x-1/2" />
+        )}
         <div className="relative">
           <Link href={href} className="gable-card relative block aspect-[100/128] overflow-hidden bg-dip/70" aria-label={p.title}>
             <Img
@@ -100,9 +100,8 @@ export function ProductCard({ p, sizes = "(min-width:1024px) 25vw, 50vw", eager,
               />
             )}
           </Link>
-          {rail && <span aria-hidden className="absolute left-1/2 top-[1.7%] size-[7px] -translate-x-1/2 rounded-full bg-mist ring-[1.5px] ring-sindoor" />}
           {rail && (
-            <RibbonKnot className="pointer-events-none absolute left-1/2 top-[1.7%] z-10 h-auto w-[52px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_5px_rgba(51,6,15,0.45)] lg:w-[60px]" />
+            <RibbonKnot variant="bow" dip className="pointer-events-none absolute left-1/2 top-[1.7%] z-10 h-auto w-[38px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_5px_rgba(51,6,15,0.45)] lg:w-[44px]" />
           )}
 
           {(soldOut || low || p.isNew) && (

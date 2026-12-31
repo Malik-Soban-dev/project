@@ -50,10 +50,10 @@ export function Hero({ lines, text, image, imageAlt, cta, tagged, s }: {
         </div>
         {tagged && (
           <Link href={`/p/${tagged.slug}`} className="drop-in group absolute right-[5%] top-16 lg:right-[5.5%]">
-            <span aria-hidden className="ribbon absolute left-1/2 top-0 h-24 w-[9px] -translate-x-1/2 sm:h-32 sm:w-[11px] lg:h-[9.5rem] lg:w-[13px]" />
+            <span aria-hidden className="rope absolute left-1/2 top-0 h-24 w-[9px] -translate-x-1/2 sm:h-32 sm:w-[11px] lg:h-[9.5rem] lg:w-[13px]" />
             <span className="relative mt-24 block sm:mt-32 lg:mt-[9.5rem]">
               <PriceTag price={money(tagged.priceCents, s.currency)} was={off ? money(tagged.compareAtCents!, s.currency) : null} note={tagged.title} className="relative" />
-              <RibbonKnot className="pointer-events-none absolute left-1/2 top-[16%] z-10 h-auto w-[74px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_4px_6px_rgba(51,6,15,0.45)] sm:w-[86px] lg:w-[98px]" />
+              <RibbonKnot variant="knot" className="pointer-events-none absolute left-1/2 top-[16%] z-10 h-auto w-[84px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_4px_6px_rgba(51,6,15,0.45)] sm:w-[96px] lg:w-[108px]" />
             </span>
           </Link>
         )}
@@ -115,11 +115,11 @@ export function Spotlight({ p, s }: { p: ProductCard; s: StoreSettings }) {
   const off = percentOff(p.priceCents, p.compareAtCents);
   return (
     <section className="overflow-hidden bg-khadi text-kohl" aria-label={p.title}>
-      <div className="mx-auto grid max-w-[96rem] items-end gap-x-14 px-5 pt-14 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:px-10 lg:pt-24">
-        <Link href={`/p/${p.slug}`} className="gable-tall relative order-2 block h-[112vw] overflow-hidden bg-dip sm:h-[80vw] lg:order-1 lg:h-[43rem]" tabIndex={-1} aria-hidden>
+      <div className="mx-auto grid max-w-[96rem] items-end gap-x-14 px-5 pt-14 sm:px-8 md:grid-cols-[1fr_1.05fr] lg:px-10 lg:pt-24">
+        <Link href={`/p/${p.slug}`} className="gable-tall relative order-2 block h-[112vw] overflow-hidden bg-dip sm:h-[80vw] md:order-1 md:h-[36rem] lg:h-[43rem]" tabIndex={-1} aria-hidden>
           <Img src={p.images[0]?.url} alt="" label={p.title} sizes="(min-width:1024px) 45vw, 95vw" className="size-full object-cover" />
         </Link>
-        <div className="relative order-1 pb-12 lg:order-2 lg:pb-24">
+        <div className="relative order-1 pb-12 md:order-2 md:pb-16 lg:pb-24">
           <Gable lines={lines} width={560} wall={lines.length > 1 ? 170 : 250} roof={150} className="w-full max-w-[30rem] text-lac" />
           <h2 className="wide mt-8 text-[clamp(1.5rem,2.6vw,2.2rem)]">{p.title}</h2>
           <p className="mt-2 max-w-[42ch] text-[1.15rem] leading-snug">{p.hook}</p>
@@ -161,10 +161,10 @@ export function Chapters({ items, s }: { items: ProductCard[]; s: StoreSettings 
                 </Link>
                 <span className={`hang-group absolute top-[16%] ${flip ? "left-[-2%]" : "right-[-2%]"}`}>
                   <span className="hang relative block">
-                    <span aria-hidden className="ribbon absolute bottom-[84%] left-1/2 h-24 w-[9px] -translate-x-1/2" />
+                    <span aria-hidden className="rope absolute bottom-[84%] left-1/2 h-24 w-[9px] -translate-x-1/2" />
                     <span className="relative block">
                       <PriceTag tone={look.dark ? "khadi" : "lac"} price={money(p.priceCents, s.currency)} was={off ? money(p.compareAtCents!, s.currency) : null} note={off ? `${off}% off` : null} className="relative" />
-                      <RibbonKnot className="pointer-events-none absolute left-1/2 top-[16%] z-10 h-auto w-[72px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_4px_6px_rgba(51,6,15,0.45)]" />
+                      <RibbonKnot variant="knot" className="pointer-events-none absolute left-1/2 top-[16%] z-10 h-auto w-[80px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_4px_6px_rgba(51,6,15,0.45)]" />
                     </span>
                   </span>
                 </span>
@@ -201,10 +201,10 @@ export function Voices({ items }: { items: Voice[] }) {
       <ul id="voices" className="rail-scroll bleed-row gap-5 lg:gap-7">
         {items.map((v) => (
           <li key={v.id} className="hang-group relative w-[78vw] max-w-[21rem] shrink-0 snap-start pt-7">
-            <span aria-hidden className="absolute -left-4 -right-4 top-0 h-[2px] bg-dip/70" />
+            <span aria-hidden className="rope-x absolute -left-4 -right-4 top-0 h-[5px]" />
             <div className="hang relative h-full">
-              <span aria-hidden className="ribbon absolute -top-7 left-1/2 z-10 h-[3.6rem] w-[8px] -translate-x-1/2" />
-              <RibbonKnot className="pointer-events-none absolute left-1/2 top-[1.9rem] z-20 h-auto w-[58px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_5px_rgba(51,6,15,0.4)]" />
+              <span aria-hidden className="rope absolute -top-7 left-1/2 z-10 h-[3.6rem] w-[10px] -translate-x-1/2" />
+              <RibbonKnot variant="knot" className="pointer-events-none absolute left-1/2 top-[1.9rem] z-20 h-auto w-[66px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_5px_rgba(51,6,15,0.4)]" />
               <figure className="flex h-full flex-col bg-khadi px-6 pb-6 pt-[5.6rem] text-kohl [clip-path:polygon(50%_0,100%_4rem,100%_100%,0_100%,0_4rem)]" style={{ mask: "radial-gradient(circle at 50% 1.9rem, transparent 7px, #000 7.6px)" }}>
                 <Stars value={v.rating} className="text-sindoor" />
                 <blockquote className="mt-3 flex-1">

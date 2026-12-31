@@ -65,7 +65,7 @@ export function AdminShell({ children, currency, badges }: { children: ReactNode
       <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
         <aside className="bg-lac-deep text-dip lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col">
           <div className="hidden px-6 pb-6 pt-0 lg:block">
-            <span aria-hidden className="ribbon ml-[2.05rem] block h-7 w-[6px]" />
+            <span aria-hidden className="rope ml-[2.05rem] block h-7 w-[6px]" />
             <Link href="/admin" aria-label="Admin overview" className="-mt-3 block w-[4.2rem]">
               <span className="relative block">
                 <LogoTag className="w-full" />
@@ -105,7 +105,7 @@ export function Gate({ first }: { first: boolean }) {
     <main className="grid min-h-dvh place-items-start justify-center bg-dip px-5 pb-20">
       <div className="w-full max-w-md">
         <div className="drop-in mx-auto w-28 pt-10">
-          <span aria-hidden className="ribbon mx-auto -mt-10 block h-16 w-[8px]" />
+          <span aria-hidden className="rope mx-auto -mt-10 block h-16 w-[8px]" />
           <span className="relative -mt-4 block">
             <LogoTag className="w-full drop-shadow-[0_8px_14px_rgba(51,6,15,0.28)]" />
             <RibbonKnot className="pointer-events-none absolute left-1/2 top-[10%] z-10 h-auto w-[52%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_4px_6px_rgba(51,6,15,0.45)]" />

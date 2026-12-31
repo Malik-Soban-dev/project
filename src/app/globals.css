@@ -164,20 +164,47 @@
   mask: radial-gradient(circle at 50% var(--hole-y, 15%), transparent var(--hole, 5px), #000 calc(var(--hole, 5px) + 0.6px));
 }
 
-/* The ribbon everything hangs from: a flat satin band, lit down the middle,
-   with a grosgrain rib and a soft shadow so it sits off whatever is behind it.
-   `ribbon` runs vertically, `ribbon-x` horizontally. */
-@utility ribbon {
+/* The rope everything hangs from — the same twisted cord on every tag,
+   garland and connector across the site, so a hanging thing always reads
+   as hanging. Diagonal strand stripes over a cylindrical shade give the
+   twist; `rope` runs vertically, `rope-x` horizontally (the twist mirrors
+   so the handedness stays true when a drop meets a garland). Sindoor red
+   by default (the site sindoor); `rope-dip` is the pale-blue product
+   colourway — pair with the knot/bow of the same colourway. */
+@utility rope {
   background:
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 0 2px, rgba(0, 0, 0, 0.07) 2px 4px),
-    linear-gradient(to right, #8f1d0c 0%, #c93316 22%, #ff7a57 47%, #de3f24 66%, #8f1d0c 100%);
+    repeating-linear-gradient(135deg,
+      rgba(255, 255, 255, 0.32) 0 2px,
+      rgba(255, 255, 255, 0) 2px 4px,
+      rgba(0, 0, 0, 0.26) 4px 6px,
+      rgba(0, 0, 0, 0) 6px 8px),
+    linear-gradient(to right,
+      var(--rope-edge, #8f1d0c) 0%,
+      var(--rope-mid, #de3f24) 28%,
+      var(--rope-hi, #ff7a57) 47%,
+      var(--rope-mid, #de3f24) 72%,
+      var(--rope-edge, #8f1d0c) 100%);
   box-shadow: 3px 2px 8px rgba(51, 6, 15, 0.45);
 }
-@utility ribbon-x {
+@utility rope-x {
   background:
-    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.12) 0 2px, rgba(0, 0, 0, 0.07) 2px 4px),
-    linear-gradient(to bottom, #8f1d0c 0%, #c93316 22%, #ff7a57 47%, #de3f24 66%, #8f1d0c 100%);
+    repeating-linear-gradient(45deg,
+      rgba(255, 255, 255, 0.32) 0 2px,
+      rgba(255, 255, 255, 0) 2px 4px,
+      rgba(0, 0, 0, 0.26) 4px 6px,
+      rgba(0, 0, 0, 0) 6px 8px),
+    linear-gradient(to bottom,
+      var(--rope-edge, #8f1d0c) 0%,
+      var(--rope-mid, #de3f24) 30%,
+      var(--rope-hi, #ff7a57) 48%,
+      var(--rope-mid, #de3f24) 72%,
+      var(--rope-edge, #8f1d0c) 100%);
   box-shadow: 0 2px 6px rgba(51, 6, 15, 0.35);
+}
+@utility rope-dip {
+  --rope-hi: #eef3f7;
+  --rope-mid: #bdcdd9;
+  --rope-edge: #8fa8b8;
 }
 
 /* ---------------------------------------------------------------- motion */

@@ -134,7 +134,7 @@ export function Header({ categories, announcements }: { categories: CategoryWith
           <span className="inline-flex items-center gap-2 text-[0.95rem]"><LockIcon width={18} /> Secure</span>
         </div>
         <Link href="/" ref={tag} aria-label="AASRA, home" className="absolute left-1/2 top-0 block w-[4.4rem] -translate-x-1/2 origin-top pt-3">
-          <span aria-hidden className="ribbon absolute left-1/2 top-0 h-7 w-[6px] -translate-x-1/2" />
+          <span aria-hidden className="rope absolute left-1/2 top-0 h-7 w-[6px] -translate-x-1/2" />
           <span className="relative block">
             <LogoTag className="relative w-full drop-shadow-[0_8px_14px_rgba(51,6,15,0.28)]" />
             <RibbonKnot className="pointer-events-none absolute left-1/2 top-[10%] z-10 h-auto w-[56%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_5px_rgba(51,6,15,0.4)]" />
@@ -152,7 +152,7 @@ export function Header({ categories, announcements }: { categories: CategoryWith
         className={`sticky top-0 z-40 h-16 transition-colors duration-300 ${over ? "bg-transparent" : "bg-mist shadow-[0_1px_0_var(--color-dip)]"}`}
       >
         <div className="mx-auto flex h-full max-w-[96rem] items-center justify-between px-3 sm:px-6 lg:px-10">
-          <nav aria-label="Main" className="flex items-center lg:-ml-3">
+          <nav aria-label="Main" className="flex items-center text-lac lg:-ml-3">
             <button type="button" className={`${icon} lg:hidden`} aria-label="Open menu" onClick={() => setMenu(true)}>
               <MenuIcon />
             </button>
@@ -175,7 +175,10 @@ export function Header({ categories, announcements }: { categories: CategoryWith
             </div>
           </nav>
 
-          <div className={`flex items-center sm:-mr-2 ${over ? "lg:text-khadi" : ""}`}>
+          {/* Over the split hero the left ink sits on dip and these icons on
+              lac; on the mist bar both sides take lac. Either way the icons
+              are always in a house colour that contrasts with what's behind. */}
+          <div className={`flex items-center sm:-mr-2 ${over ? "text-khadi" : "text-lac"}`}>
             {s.mode !== "solo" && s.mode !== "empty" && (
               <>
                 <button type="button" className={`${icon} lg:flex lg:w-auto lg:gap-2 lg:px-3`} onClick={() => setSearchOpen(true)} aria-label="Search">
@@ -208,7 +211,7 @@ export function Header({ categories, announcements }: { categories: CategoryWith
               scrolled ? "w-[2.95rem]" : home ? "w-[4.6rem] lg:w-[7.2rem]" : "w-[4.2rem] lg:w-[4.8rem]"
             }`}
           >
-            <span aria-hidden className="ribbon absolute left-1/2 top-0 h-7 w-[5px] -translate-x-1/2 lg:w-[7px]" />
+            <span aria-hidden className="rope absolute left-1/2 top-0 h-7 w-[5px] -translate-x-1/2 lg:w-[7px]" />
             <span className="relative block">
               <LogoTag className="relative w-full drop-shadow-[0_8px_14px_rgba(51,6,15,0.28)]" />
               <RibbonKnot className="pointer-events-none absolute left-1/2 top-[10%] z-10 h-auto w-[54%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_5px_rgba(51,6,15,0.4)]" />
